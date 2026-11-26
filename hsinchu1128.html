@@ -3,659 +3,359 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>11/28 新竹約會拍貼手帳企劃 🎞️</title>
-  <!-- Tailwind CSS -->
+  <title>11/28 新竹約會手帳企劃 🎞️</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 圓體、復古手寫風與等寬收據字體 -->
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-  <!-- Phosphor Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
-            mono: ['"Courier Prime"', '"Noto Sans TC"', 'monospace'],
-          },
-          colors: {
-            cream: '#FAF5EE',
-            paper: '#FFFDF9',
-            espresso: '#2B211C',
-            forest: '#3F624D',
-            terracotta: '#D96B43',
-            mustard: '#E5A93B',
-            sand: '#E8DFD1',
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #FAF5EE;
-      /* 細微點陣手帳格線背景 */
-      background-image: radial-gradient(#D5C9B8 1.25px, transparent 1.25px);
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f7f3eb;
+      background-image: radial-gradient(#dfd7c8 1px, transparent 1px);
       background-size: 20px 20px;
-      color: #2B211C;
+      color: #3d352e;
       min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
-
-    /* 和紙膠帶 (Washi Tape) 效果 */
+    .font-mono-retro {
+      font-family: 'Space Mono', 'Noto Sans TC', monospace;
+    }
+    .notebook-card {
+      background: #fffdf9;
+      border: 2px solid #e6dec8;
+      box-shadow: 6px 6px 0px #e6dec8;
+      border-radius: 20px;
+      position: relative;
+    }
     .washi-tape {
       position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 110px;
       height: 24px;
-      background: rgba(229, 169, 59, 0.55);
-      backdrop-filter: blur(2px);
-      border-left: 2px dashed rgba(255, 255, 255, 0.7);
-      border-right: 2px dashed rgba(255, 255, 255, 0.7);
-      box-shadow: 0 2px 5px rgba(43, 33, 28, 0.08);
-      z-index: 20;
-      pointer-events: none;
+      background-color: rgba(163, 184, 153, 0.72);
+      border-left: 2px dashed rgba(255,255,255,0.6);
+      border-right: 2px dashed rgba(255,255,255,0.6);
+      z-index: 10;
     }
-
-    .washi-green {
-      background: rgba(63, 98, 77, 0.45);
+    .washi-tape-amber {
+      background-color: rgba(235, 185, 110, 0.75);
+      transform: translateX(-50%) rotate(1.8deg);
     }
-
-    .washi-terracotta {
-      background: rgba(217, 107, 67, 0.48);
+    .washi-tape-terracotta {
+      background-color: rgba(217, 130, 107, 0.72);
+      transform: translateX(-50%) rotate(-1deg);
     }
-
-    /* 拍立得相紙卡片 */
-    .polaroid-card {
-      background: #FFFDF9;
-      border: 1.5px solid #E5DCCB;
-      box-shadow: 0 10px 24px -8px rgba(43, 33, 28, 0.14), 0 2px 6px rgba(43, 33, 28, 0.06);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
-    }
-
-    /* 復古膠捲底片條 (Film Strip) */
-    .film-strip {
-      background-color: #231C18;
-      color: #FAF5EE;
-      position: relative;
-      border-radius: 14px;
-      box-shadow: 0 12px 26px -8px rgba(43, 33, 28, 0.35);
-    }
-
-    .film-holes {
-      height: 14px;
-      background-image: repeating-linear-gradient(
-        to right,
-        transparent 0px,
-        transparent 10px,
-        #FAF5EE 10px,
-        #FAF5EE 22px,
-        transparent 22px,
-        transparent 32px
-      );
-      opacity: 0.85;
-    }
-
-    /* 紅色復古橡皮印章 (Rubber Stamp) */
-    .rubber-stamp {
-      border: 3px solid #C83E2B;
-      color: #C83E2B;
+    .stamp-badge {
+      border: 2.5px solid #c84b31;
+      color: #c84b31;
+      transform: rotate(-6deg);
       font-weight: 900;
       letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 8px;
-      padding: 4px 10px;
-      display: inline-block;
-      transform: rotate(-8deg);
-      box-shadow: inset 0 0 0 1.5px rgba(200, 62, 43, 0.35);
-      background: rgba(255, 253, 249, 0.85);
     }
-
-    @keyframes stampSlam {
-      0% {
-        opacity: 0;
-        transform: scale(2.4) rotate(-18deg);
-      }
-      65% {
-        opacity: 1;
-        transform: scale(0.92) rotate(-6deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(-8deg);
-      }
+    .option-card {
+      border: 2px solid #e6dec8;
+      background: #fff;
+      transition: all 0.2s ease;
     }
-
-    .animate-stamp {
-      animation: stampSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .option-card.selected {
+      border-color: #c84b31;
+      background-color: #fff6f2;
+      box-shadow: 3px 3px 0px #c84b31;
+      transform: translate(-1px, -1px);
     }
-
-    /* 選項卡片選中狀態 */
-    .choice-card {
-      background: #FFFDF9;
-      border: 2px solid #E5DCCB;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    .like-chip {
+      border: 1.5px solid #e6dec8;
+      background: #fff;
+      transition: all 0.2s ease;
     }
-
-    .choice-card:hover {
-      border-color: #D96B43;
+    .like-chip.selected {
+      border-color: #c84b31;
+      background-color: #c84b31;
+      color: #fff;
+      font-weight: 700;
     }
-
-    .choice-card.selected {
-      background: #FFF7ED;
-      border-color: #D96B43;
-      box-shadow: 0 8px 18px -6px rgba(217, 107, 67, 0.28);
-      transform: translateY(-2px);
+    input[type=range] {
+      accent-color: #c84b31;
     }
-
-    /* 自訂膠捲期待度滑桿 */
-    input[type=range].film-slider {
-      -webkit-appearance: none;
-      width: 100%;
-      background: transparent;
-    }
-
-    input[type=range].film-slider:focus {
-      outline: none;
-    }
-
-    input[type=range].film-slider::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 14px;
-      cursor: pointer;
-      background: #3D312B;
-      border-radius: 999px;
-      border: 2px solid #E5A93B;
-    }
-
-    input[type=range].film-slider::-webkit-slider-thumb {
-      height: 30px;
-      width: 30px;
-      border-radius: 50%;
-      background: #E5A93B;
-      cursor: pointer;
-      -webkit-appearance: none;
-      margin-top: -10px;
-      border: 3px solid #FFFDF9;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      transition: transform 0.15s ease;
-    }
-
-    input[type=range].film-slider::-webkit-slider-thumb:active {
-      transform: scale(1.2);
-    }
-
-    /* 黃色便利貼 (Sticky Note) */
-    .sticky-note {
-      background: linear-gradient(165deg, #FEF08A 0%, #FDE047 100%);
-      box-shadow: 0 12px 24px -10px rgba(43, 33, 28, 0.22);
-      border-bottom-right-radius: 26px 8px;
-    }
-
-    /* 熱感應紙收據鋸齒邊緣 (Thermal Receipt) */
+    /* 熱感應紙收據鋸齒邊緣 */
     .receipt-paper {
-      background: #FFFDF9;
+      background: #ffffff;
       position: relative;
-      box-shadow: 0 18px 38px -12px rgba(43, 33, 28, 0.24);
-      border-left: 1px solid #E8DFD1;
-      border-right: 1px solid #E8DFD1;
+      filter: drop-shadow(0 10px 15px rgba(61, 53, 46, 0.12));
     }
-
-    .receipt-zigzag-top {
-      height: 12px;
+    .receipt-paper::before,
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
       width: 100%;
-      background: linear-gradient(-45deg, #FFFDF9 6px, transparent 0),
-                  linear-gradient(45deg, #FFFDF9 6px, transparent 0);
-      background-size: 12px 12px;
-      background-repeat: repeat-x;
+      height: 10px;
+      background-size: 16px 10px;
     }
-
-    .receipt-zigzag-bottom {
-      height: 12px;
-      width: 100%;
-      background: linear-gradient(-135deg, #FFFDF9 6px, transparent 0),
-                  linear-gradient(135deg, #FFFDF9 6px, transparent 0);
-      background-size: 12px 12px;
-      background-repeat: repeat-x;
+    .receipt-paper::before {
+      top: -10px;
+      background-image: linear-gradient(135deg, transparent 50%, #ffffff 50%), linear-gradient(225deg, transparent 50%, #ffffff 50%);
     }
-
-    @keyframes printReceipt {
-      0% {
-        opacity: 0;
-        transform: translateY(-24px) scaleY(0.92);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scaleY(1);
-      }
+    .receipt-paper::after {
+      bottom: -10px;
+      background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%), linear-gradient(-45deg, transparent 50%, #ffffff 50%);
     }
-
-    .animate-print {
-      transform-origin: top center;
-      animation: printReceipt 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes stampDrop {
+      0% { transform: scale(2.2) rotate(-15deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
     }
-
-    /* 抽卡閃爍動畫 */
-    @keyframes popCard {
-      0% { transform: scale(0.92) rotate(-2deg); opacity: 0.6; }
-      60% { transform: scale(1.04) rotate(1deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
-    .animate-pop {
-      animation: popCard 0.35s ease-out forwards;
+    .animate-stamp {
+      animation: stampDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
-<body class="py-6 px-4 sm:py-10">
+<body class="py-8 px-4 flex justify-center">
 
-  <!-- 主手帳容器 -->
-  <main class="max-w-md mx-auto space-y-7 pb-10">
+  <div class="w-full max-w-md space-y-7 pb-10">
 
-    <!-- ================= 1. 頂部約會聯票與蓋章簽到 ================= -->
-    <header class="polaroid-card rounded-3xl p-5 sm:p-6 relative">
-      <!-- 頂部斜貼和紙膠帶 -->
-      <div class="washi-tape w-28 -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
-
-      <!-- 日期與地點標頭 -->
-      <div class="flex items-center justify-between border-b-2 border-dashed border-sand pb-3 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-forest text-cream text-xs font-black tracking-wider font-mono">
-            11/28 SAT · HSINCHU
-          </span>
-        </div>
-        <span class="text-xs font-bold text-terracotta flex items-center gap-1">
-          <i class="ph-fill ph-camera"></i> PHOTO BOOTH LOG
-        </span>
+    <!-- 標題與聯票蓋章簽到 -->
+    <header class="notebook-card p-6 pt-7 text-center">
+      <div class="washi-tape"></div>
+      <div class="inline-block font-mono-retro text-xs bg-[#ede5d5] text-[#6b5e51] px-3 py-1 rounded-full mb-2">
+        DATE LOG · 2026.11.28 (SAT)
       </div>
+      <h1 class="text-2xl font-black tracking-tight text-[#2c2520] mb-1">新竹漫遊拍貼手帳企劃 🎞️</h1>
+      <p class="text-xs text-[#7a6e62] mb-5">專屬我們這禮拜六的約會行程單，請核對並蓋章確認！</p>
 
-      <!-- 主標題 -->
-      <div class="text-center mb-5">
-        <p class="text-xs font-bold text-forest tracking-widest uppercase mb-1">WEEKEND SCRAPBOOK PLAN</p>
-        <h1 class="text-2xl sm:text-3xl font-black text-espresso tracking-tight">
-          11/28 新竹約會拍貼手帳企劃
-        </h1>
-        <p class="text-xs text-stone-500 mt-1.5">
-          把這禮拜六的美食、拍貼跟散步路線一起貼進我們的手帳裡 🎞️
-        </p>
-      </div>
-
-      <!-- 邀請人 & 受邀人聯票欄位 -->
-      <div class="bg-cream/90 rounded-2xl p-3.5 border border-sand grid grid-cols-2 gap-3 mb-4 relative">
+      <div class="grid grid-cols-2 gap-3 text-left mb-4 bg-[#f7f3eb] p-3.5 rounded-xl border border-[#e6dec8]">
         <div>
-          <label class="text-[11px] font-bold text-stone-500 block mb-1">邀請人 (HOST)</label>
-          <input id="host-name" type="text" value="最可愛的我"
-            class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm font-black text-espresso focus:outline-none focus:border-terracotta">
+          <label class="text-[11px] font-bold text-[#7a6e62] block mb-1">受邀人</label>
+          <input id="invitee-input" type="text" value="小寶" class="w-full bg-white px-3 py-1.5 rounded-lg border border-[#dfd7c8] text-sm font-black text-[#c84b31] focus:outline-none">
         </div>
         <div>
-          <label class="text-[11px] font-bold text-stone-500 block mb-1">受邀人 (VIP)</label>
-          <input id="guest-name" type="text" value="期待見面的尼"
-            class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm font-black text-terracotta focus:outline-none focus:border-terracotta">
+          <label class="text-[11px] font-bold text-[#7a6e62] block mb-1">邀請人</label>
+          <input id="inviter-input" type="text" value="寶寶" class="w-full bg-white px-3 py-1.5 rounded-lg border border-[#dfd7c8] text-sm font-black text-[#3d352e] focus:outline-none">
         </div>
       </div>
 
-      <!-- 蓋章互動區 -->
-      <div class="flex flex-col items-center justify-center min-h-[76px] relative">
-        <button id="stamp-btn" onclick="applyCheckInStamp()"
-          class="w-full py-3.5 px-5 rounded-2xl bg-espresso hover:bg-stone-800 text-cream font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2">
-          <i class="ph-fill ph-stamp text-lg text-mustard"></i>
-          <span>點擊蓋上出席印章 · 確認 11/28 赴約</span>
+      <div class="min-h-[48px] flex items-center justify-center">
+        <button id="stamp-btn" onclick="stampTicket()" class="w-full py-3 rounded-xl bg-[#3d352e] text-[#fffdf9] font-bold text-sm hover:bg-[#2a241f] active:scale-95 transition-all">
+          ✒️ 點擊蓋上「11/28 準時赴約」印章
         </button>
-
-        <!-- 蓋章後出現的復古印章 -->
-        <div id="stamp-result" class="hidden text-center py-1">
-          <div class="rubber-stamp animate-stamp text-xs sm:text-sm">
-            APPROVED · 11/28 準時赴約！
-          </div>
-          <p class="text-[11px] text-forest font-bold mt-2">
-            ✨ 簽到完成！請繼續往下挑選下午與晚餐行程
-          </p>
+        <div id="stamped-mark" class="hidden stamp-badge px-4 py-1.5 rounded-lg text-sm font-mono-retro animate-stamp">
+          APPROVED · 11/28 準時赴約！
         </div>
       </div>
     </header>
 
-    <!-- ================= 2. 第一站 · 午餐固定行程（已鎖定 🔒） ================= -->
-    <section class="polaroid-card rounded-3xl p-5 sm:p-6 relative">
-      <!-- 綠色紙膠帶 -->
-      <div class="washi-tape washi-green w-24 -top-3 left-6 -rotate-3"></div>
-
+    <!-- 第一站：午餐固定微生咖啡 -->
+    <section class="notebook-card p-6 pt-7">
+      <div class="washi-tape washi-tape-amber"></div>
       <div class="flex items-center justify-between mb-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-black">
-          <span>STAGE 01</span>
-          <span>·</span>
-          <span>午餐固定行程 🔒</span>
-        </span>
-        <span class="text-xs font-mono font-bold text-stone-400">11:30 AM</span>
+        <span class="font-mono-retro text-xs font-bold text-[#b87a24] bg-[#fdf3e1] px-2.5 py-0.5 rounded">01 · LUNCH</span>
+        <span class="text-xs font-bold text-[#5e7a52] bg-[#eef5eb] px-2.5 py-0.5 rounded-full">📌 已鎖定行程</span>
       </div>
 
-      <!-- 可翻看備註的拍立得卡片 -->
-      <div onclick="toggleBrunchNote()" class="cursor-pointer group bg-cream rounded-2xl p-4 border-2 border-sand hover:border-forest transition-all relative overflow-hidden">
-        <!-- 右上角已鎖定紅印章 -->
-        <div class="rubber-stamp text-[10px] py-0.5 px-2 absolute top-3 right-3 rotate-6">
-          已鎖定 · 必吃早午餐
+      <div onclick="toggleLunchNote()" class="cursor-pointer bg-[#faf6ee] border-2 border-dashed border-[#d9ceb8] rounded-2xl p-4 relative hover:bg-[#f5efe2] transition-all">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-lg font-black text-[#2c2520]">☕ 微生 Float dept.</h2>
+            <p class="text-xs text-[#7a6e62] mt-0.5">新竹老宅人氣早午餐 · 第一站先一起吃飽飽！</p>
+          </div>
+          <span class="text-2xl">🍳</span>
+        </div>
+        <div id="lunch-secret" class="mt-3 pt-2.5 border-t border-[#e6dec8] text-xs text-[#b87a24] font-bold">
+          💡 貼心備註：已經幫我們訂好（鎖定）這間囉，禮拜六準時開吃！（點我可以看小秘密）
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二站：下午行程三選一 -->
+    <section class="notebook-card p-6 pt-7">
+      <div class="washi-tape washi-tape-terracotta"></div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono-retro text-xs font-bold text-[#c84b31] bg-[#fcece8] px-2.5 py-0.5 rounded">02 · AFTERNOON</span>
+        <span class="text-xs text-[#7a6e62]">請挑一個最想走的路線</span>
+      </div>
+      <h2 class="text-lg font-black text-[#2c2520] mb-3">📸 吃飽後的下午想去哪裡？</h2>
+
+      <div id="afternoon-options" class="space-y-2.5">
+        <!-- JS 渲染 -->
+      </div>
+    </section>
+
+    <!-- 第三站：晚餐五選一 + 許願池 -->
+    <section class="notebook-card p-6 pt-7">
+      <div class="washi-tape"></div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono-retro text-xs font-bold text-[#5e7a52] bg-[#eef5eb] px-2.5 py-0.5 rounded">03 · DINNER</span>
+        <span class="text-xs text-[#7a6e62]">今晚想吃哪一家？</span>
+      </div>
+      <h2 class="text-lg font-black text-[#2c2520] mb-3">🍲 11/28 晚餐候選名單</h2>
+
+      <div id="dinner-options" class="grid grid-cols-2 gap-2.5 mb-3">
+        <!-- JS 渲染 -->
+      </div>
+
+      <!-- 自訂晚餐輸入框 -->
+      <div id="custom-dinner-box" class="hidden mt-2 bg-[#faf6ee] p-3 rounded-xl border border-[#d9ceb8]">
+        <label class="text-xs font-bold text-[#c84b31] block mb-1">✏️ 小寶許願想吃的餐廳或料理：</label>
+        <input id="custom-dinner-input" type="text" placeholder="直接打在這裡告訴寶寶～" class="w-full bg-white px-3 py-2 rounded-lg border border-[#dfd7c8] text-sm focus:outline-none focus:border-[#c84b31]">
+      </div>
+    </section>
+
+    <!-- 第四站：期待度底片 & 又多多多多多喜歡我嗎～ -->
+    <section class="notebook-card p-6 pt-7">
+      <div class="washi-tape washi-tape-amber"></div>
+      <span class="font-mono-retro text-xs font-bold text-[#b87a24] bg-[#fdf3e1] px-2.5 py-0.5 rounded">04 · HEART CHECK</span>
+      <h2 class="text-lg font-black text-[#2c2520] mt-2 mb-4">💓 禮拜六心動值確認</h2>
+
+      <!-- 期待度滑桿 -->
+      <div class="bg-[#faf6ee] p-4 rounded-2xl border border-[#e6dec8] mb-5 text-center">
+        <div class="text-xs font-bold text-[#7a6e62] mb-1">對 11/28 約會的期待程度</div>
+        <div id="expect-display" class="text-3xl font-black text-[#c84b31] font-mono-retro my-1">99% 🤩</div>
+        <div id="expect-caption" class="text-xs text-[#6b5e51] mb-3">已經等不及禮拜六趕快到了！</div>
+        <input id="expect-slider" type="range" min="0" max="100" value="99" oninput="handleExpectSlider(this.value)" class="w-full cursor-pointer mb-3">
+        <button onclick="setMaxExpect()" class="w-full py-2 rounded-xl bg-[#c84b31] text-white text-xs font-bold hover:opacity-95 active:scale-95 transition-all">
+          🚀 一鍵啟動「1000% 期待破表模式」
+        </button>
+      </div>
+
+      <!-- 又多多多多多喜歡我嗎～ -->
+      <div class="mb-4">
+        <label class="text-sm font-black text-[#2c2520] block mb-2">🥺 那...又多多多多多喜歡我嗎～</label>
+        <div id="like-options" class="space-y-2">
+          <!-- JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 給寶寶的一句話 -->
+      <div>
+        <label class="text-xs font-bold text-[#7a6e62] block mb-1">💌 想跟寶寶說的話（選填）</label>
+        <input id="note-input" type="text" placeholder="例如：禮拜六見！想你了～" class="w-full bg-white px-3.5 py-2.5 rounded-xl border border-[#dfd7c8] text-sm focus:outline-none focus:border-[#c84b31]">
+      </div>
+    </section>
+
+    <!-- 生成收據按鈕 -->
+    <button onclick="printReceipt()" class="w-full py-4 rounded-2xl bg-[#2c2520] text-[#fffdf9] font-black text-base shadow-lg hover:bg-[#1f1a16] active:scale-95 transition-all">
+      🧾 印出我們的 11/28 約會收據
+    </button>
+
+    <!-- 復古熱感應紙收據結果區 -->
+    <section id="receipt-section" class="hidden pt-3">
+      <div class="receipt-paper p-6 text-xs font-mono-retro text-[#2c2520]">
+        <div class="text-center border-b-2 border-dashed border-[#cbbba0] pb-4 mb-4">
+          <div class="text-base font-black tracking-wider">*** HSINCHU DATE RECEIPT ***</div>
+          <div class="text-[11px] text-[#7a6e62] mt-0.5">2026/11/28 (SAT) · 專屬約會明細單</div>
         </div>
 
-        <div class="flex items-center gap-3.5 pr-24">
-          <div class="w-14 h-14 rounded-2xl bg-forest text-cream flex items-center justify-center text-3xl shrink-0 shadow-sm">
-            🥞
+        <div class="space-y-2.5 border-b-2 border-dashed border-[#cbbba0] pb-4 mb-4">
+          <div class="flex justify-between">
+            <span class="text-[#7a6e62]">INVITEE (受邀人)</span>
+            <span id="r-invitee" class="font-bold"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#7a6e62]">INVITER (邀請人)</span>
+            <span id="r-inviter" class="font-bold"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#7a6e62]">01. LUNCH (固定)</span>
+            <span class="font-bold">微生咖啡 ☕</span>
+          </div>
+          <div class="flex justify-between items-start gap-4">
+            <span class="text-[#7a6e62] shrink-0">02. AFTERNOON</span>
+            <span id="r-afternoon" class="font-bold text-right text-[#c84b31]"></span>
+          </div>
+          <div class="flex justify-between items-start gap-4">
+            <span class="text-[#7a6e62] shrink-0">03. DINNER</span>
+            <span id="r-dinner" class="font-bold text-right text-[#c84b31]"></span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 border-b-2 border-dashed border-[#cbbba0] pb-4 mb-4">
+          <div class="flex justify-between">
+            <span class="text-[#7a6e62]">EXPECTATION</span>
+            <span id="r-expect" class="font-black text-[#c84b31]"></span>
+          </div>
+          <div class="flex justify-between items-start gap-4">
+            <span class="text-[#7a6e62] shrink-0">喜歡程度確認</span>
+            <span id="r-like" class="font-bold text-right"></span>
           </div>
           <div>
-            <span class="text-[11px] font-bold text-terracotta block">新竹人氣早午餐 · 固定第一站</span>
-            <h2 class="text-xl font-black text-espresso">微生咖啡</h2>
-            <p class="text-xs text-stone-500 mt-0.5">吃飽飽才有體力開啟週六行程 ☕</p>
+            <span class="text-[#7a6e62] block mb-1">MEMO 悄悄話：</span>
+            <div id="r-note" class="bg-[#f7f3eb] p-2.5 rounded text-[#3d352e]"></div>
           </div>
         </div>
 
-        <!-- 點擊展開的小備註 -->
-        <div class="mt-3 pt-2.5 border-t border-dashed border-sand flex items-center justify-between text-xs">
-          <span class="text-forest font-bold flex items-center gap-1">
-            <i class="ph-fill ph-sparkle"></i> 點擊查看專屬小備註
-          </span>
-          <i id="brunch-chevron" class="ph-bold ph-caret-down text-stone-400 transition-transform"></i>
-        </div>
-
-        <div id="brunch-secret-note" class="hidden mt-2.5 p-3 rounded-xl bg-paper border border-forest/30 text-xs font-bold text-espresso leading-relaxed">
-          💌 貼心提醒：「負責準時出現＋開心吃飽就好！不用煩惱午餐吃什麼，這站已經幫尼安排好囉 ✨」
+        <div class="text-center text-[11px] text-[#7a6e62]">
+          <div>THANK YOU FOR DATING ME ♥</div>
+          <div class="mt-1 tracking-widest">||||| |||| ||| ||||| |||| |||</div>
         </div>
       </div>
-    </section>
 
-    <!-- ================= 3. 第二站 · 下午行程三選一 + 拍貼 Pose 抽卡機 ================= -->
-    <section class="polaroid-card rounded-3xl p-5 sm:p-6 relative">
-      <!-- 陶土橘紙膠帶 -->
-      <div class="washi-tape washi-terracotta w-24 -top-3 right-8 rotate-3"></div>
-
-      <div class="flex items-center justify-between mb-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-black">
-          <span>STAGE 02</span>
-          <span>·</span>
-          <span>下午行程三選一</span>
-        </span>
-        <span class="text-xs font-mono font-bold text-stone-400">AFTERNOON</span>
-      </div>
-
-      <h2 class="text-xl font-black text-espresso mb-1">下午想去哪裡玩？📸</h2>
-      <p class="text-xs text-stone-500 mb-4">點選一張尼最想去的下午行程卡片（單選）：</p>
-
-      <!-- 三選一卡片 -->
-      <div id="afternoon-options" class="space-y-2.5 mb-5">
-        <!-- 由 JS 渲染 -->
-      </div>
-
-      <!-- 趣味互動小機關：拍貼 Pose 抽卡機 -->
-      <div class="film-strip p-4">
-        <div class="film-holes mb-3"></div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-black text-mustard flex items-center gap-1.5">
-            <i class="ph-fill ph-film-strip text-base"></i>
-            <span>拍貼 POSE 預習抽卡機</span>
-          </span>
-          <span class="text-[10px] font-mono text-stone-400">SHUTTER READY</span>
-        </div>
-
-        <div id="pose-display" class="bg-stone-800/90 border border-stone-700 rounded-xl p-3.5 text-center my-2.5">
-          <div id="pose-emoji" class="text-3xl mb-1">🫶</div>
-          <div id="pose-title" class="text-sm font-black text-cream">一起比大愛心</div>
-          <div id="pose-desc" class="text-[11px] text-stone-300 mt-0.5">一人一半剛好拼成一顆完整愛心！</div>
-        </div>
-
-        <button onclick="drawRandomPose()"
-          class="w-full py-2.5 px-4 rounded-xl bg-mustard hover:bg-amber-400 text-espresso font-black text-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 shadow">
-          <span>🎲 點我隨機抽一個週六拍貼動作！</span>
-        </button>
-        <div class="film-holes mt-3"></div>
-      </div>
-    </section>
-
-    <!-- ================= 4. 第三站 · 晚餐選單（五選一＋自訂許願） ================= -->
-    <section class="polaroid-card rounded-3xl p-5 sm:p-6 relative">
-      <div class="washi-tape w-28 -top-3 left-1/2 -translate-x-1/2 rotate-1"></div>
-
-      <div class="flex items-center justify-between mb-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-black">
-          <span>STAGE 03</span>
-          <span>·</span>
-          <span>晚餐美食選單</span>
-        </span>
-        <span class="text-xs font-mono font-bold text-stone-400">DINNER TIME</span>
-      </div>
-
-      <h2 class="text-xl font-black text-espresso mb-1">晚上想吃哪一間？🍽️</h2>
-      <p class="text-xs text-stone-500 mb-4">精選五間新竹好料，也可以自己許願想吃的喔！</p>
-
-      <!-- 晚餐卡片清單 -->
-      <div id="dinner-options" class="grid grid-cols-1 gap-2.5">
-        <!-- 由 JS 渲染 -->
-      </div>
-
-      <!-- 自訂許願輸入框 (選第6項時展開) -->
-      <div id="custom-dinner-box" class="hidden mt-3 p-3.5 rounded-2xl bg-amber-50 border-2 border-mustard">
-        <label class="text-xs font-black text-espresso block mb-1.5">
-          ✍️ 寫下尼想吃的餐廳或料理：
-        </label>
-        <input id="custom-dinner-input" type="text" placeholder="例如：想吃拉麵、燒肉、或是某間口袋名單..."
-          class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm font-bold text-espresso focus:outline-none focus:border-terracotta">
-      </div>
-    </section>
-
-    <!-- ================= 5. 期待度底片刻度條 ＆ 黃色便利貼留言 ================= -->
-    <section class="space-y-6">
-      <!-- 膠捲底片風格期待指數 -->
-      <div class="film-strip p-5">
-        <div class="film-holes mb-3"></div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-black text-mustard tracking-wider">🎞️ EXCITEMENT METER</span>
-          <span class="text-[11px] font-mono text-stone-400">ISO 1128</span>
-        </div>
-
-        <h2 class="text-lg font-black text-cream mb-1">對 11/28 這趟新竹約會的期待度？</h2>
-        <p class="text-xs text-stone-400 mb-4">拉動底片刻度條測出心動值：</p>
-
-        <div class="bg-stone-800/90 rounded-2xl p-4 text-center border border-stone-700 mb-4">
-          <div id="excite-emoji" class="text-4xl mb-1">🥰</div>
-          <div id="excite-value" class="text-3xl sm:text-4xl font-black text-mustard font-mono">99%</div>
-          <p id="excite-feedback" class="text-xs text-cream/90 font-bold mt-1">
-            底片已裝填完畢！超期待禮拜六見面 ✨
-          </p>
-        </div>
-
-        <div class="px-1 mb-4">
-          <input id="excite-slider" type="range" min="0" max="100" value="99"
-            oninput="updateExciteSlider(this.value)" onchange="checkLowExcite(this.value)"
-            class="film-slider">
-          <div class="flex justify-between text-[10px] font-mono text-stone-400 mt-1.5">
-            <span>0%</span>
-            <span>50%</span>
-            <span>100% MAX</span>
-          </div>
-        </div>
-
-        <button onclick="triggerOverexposed()"
-          class="w-full py-2.5 px-4 rounded-xl bg-terracotta hover:bg-orange-600 text-cream font-black text-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 shadow">
-          <span>☀️ 點擊啟動「底片曝光過度的 1000% 超級期待」</span>
-        </button>
-        <div class="film-holes mt-3"></div>
-      </div>
-
-      <!-- 黃色便利貼留言 -->
-      <div class="sticky-note p-5 relative transform -rotate-1">
-        <div class="washi-tape washi-green w-24 -top-3 left-1/2 -translate-x-1/2 rotate-2"></div>
-        <div class="flex items-center gap-1.5 text-xs font-black text-espresso mb-2">
-          <i class="ph-fill ph-note-pencil text-base text-terracotta"></i>
-          <span>給「最可愛的我」的黃色便利貼留言：</span>
-        </div>
-        <textarea id="sticky-note-input" rows="2" placeholder="在這裡寫一句偷偷話給我吧～（例如：禮拜六見！好期待拍貼 📸）"
-          class="w-full bg-white/75 rounded-xl p-3 text-sm font-bold text-espresso placeholder-stone-500 border border-amber-400/60 focus:outline-none focus:border-terracotta"></textarea>
-      </div>
-    </section>
-
-    <!-- ================= 6. 印出熱感應紙收據按鈕 & 成品展示 ================= -->
-    <section class="pt-1">
-      <button onclick="printThermalReceipt()"
-        class="w-full py-4 px-6 rounded-2xl bg-forest hover:bg-emerald-900 text-cream font-black text-base shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
-        <i class="ph-fill ph-printer text-xl text-mustard"></i>
-        <span>印出我們的 11/28 約會收據 🧾</span>
+      <button id="copy-receipt-btn" onclick="copyReceipt()" class="w-full mt-6 py-3.5 rounded-2xl bg-[#c84b31] text-white font-bold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
+        📋 一鍵複製收據明細（貼給寶寶看！）
       </button>
-
-      <!-- 熱感應紙收據區塊 -->
-      <div id="receipt-wrapper" class="hidden mt-7 animate-print">
-        <div class="receipt-zigzag-top"></div>
-        <div class="receipt-paper px-5 py-6 font-mono text-espresso">
-          <!-- 收據頂部 -->
-          <div class="text-center border-b-2 border-dashed border-stone-300 pb-4 mb-4">
-            <div class="text-xs font-bold tracking-widest text-stone-400">*** HSINCHU DATE RECEIPT ***</div>
-            <h3 class="text-xl font-black mt-1 font-sans">11/28 新竹約會拍貼手帳收據</h3>
-            <p class="text-[11px] text-stone-500 mt-1">DATE: 2026/11/28 (SAT) · LOCATION: HSINCHU</p>
-          </div>
-
-          <!-- 明細列表 -->
-          <div class="space-y-3 text-xs">
-            <div class="flex justify-between items-center">
-              <span class="text-stone-500">CREW // 出席夥伴</span>
-              <span id="rec-names" class="font-bold text-right font-sans"></span>
-            </div>
-
-            <div class="flex justify-between items-center">
-              <span class="text-stone-500">01. BRUNCH // 午餐</span>
-              <span class="font-bold text-forest font-sans">微生咖啡 (已鎖定 🔒)</span>
-            </div>
-
-            <div class="flex justify-between items-start gap-2">
-              <span class="text-stone-500 shrink-0">02. AFTERNOON // 下午</span>
-              <span id="rec-afternoon" class="font-bold text-right text-terracotta font-sans"></span>
-            </div>
-
-            <div class="flex justify-between items-start gap-2">
-              <span class="text-stone-500 shrink-0">03. POSE // 抽中動作</span>
-              <span id="rec-pose" class="font-bold text-right font-sans"></span>
-            </div>
-
-            <div class="flex justify-between items-start gap-2">
-              <span class="text-stone-500 shrink-0">04. DINNER // 晚餐</span>
-              <span id="rec-dinner" class="font-bold text-right text-espresso font-sans"></span>
-            </div>
-
-            <div class="flex justify-between items-center border-t border-dashed border-stone-300 pt-3">
-              <span class="text-stone-500">EXCITEMENT // 期待指數</span>
-              <span id="rec-excite" class="font-black text-sm text-terracotta"></span>
-            </div>
-
-            <div class="bg-cream p-3 rounded-xl border border-sand mt-2 font-sans">
-              <span class="text-[10px] font-bold text-stone-400 block mb-1">MEMO // 便利貼留言：</span>
-              <p id="rec-note" class="text-xs font-bold text-espresso leading-relaxed"></p>
-            </div>
-          </div>
-
-          <!-- 條碼裝飾與蓋章 -->
-          <div class="mt-5 pt-4 border-t-2 border-dashed border-stone-300 text-center">
-            <div class="inline-block tracking-[0.25em] text-stone-400 text-xs font-bold mb-1">
-              ||||| || |||| ||| ||||| ||
-            </div>
-            <div class="text-[10px] text-stone-400">THANK YOU FOR MAKING MY SATURDAY SWEET</div>
-          </div>
-        </div>
-        <div class="receipt-zigzag-bottom"></div>
-
-        <!-- 複製提示 -->
-        <div id="copy-success-banner" class="hidden mt-3 p-2.5 rounded-xl bg-forest text-cream text-xs font-bold text-center">
-          ✅ 已成功複製收據明細！快貼到 LINE 或 IG 傳給妳吧 💕
-        </div>
-
-        <!-- 一鍵複製按鈕 -->
-        <button onclick="copyReceiptToClipboard()"
-          class="w-full mt-4 py-3.5 px-5 rounded-2xl bg-terracotta hover:bg-orange-600 text-cream font-black text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2">
-          <span>📋 一鍵複製約會明細（貼到 LINE / IG 傳給妳）</span>
-        </button>
-      </div>
     </section>
 
-  </main>
+  </div>
 
   <script>
-    // ================= 企劃資料設定 =================
-    const afternoonChoices = [
-      {
-        id: 'doggi',
-        icon: '📸',
-        title: 'Doggi復古拍貼',
-        desc: '一起拍復古拍貼留念，挑可愛頭飾擺 Pose！'
-      },
-      {
-        id: 'zhongzheng',
-        icon: '🛍️',
-        title: '新竹中正台商圈',
-        desc: '逛街挖寶、看看小店、隨性牽手散步'
-      },
-      {
-        id: 'both',
-        icon: '✨',
-        title: '兩個都想要！',
-        desc: '小孩才做選擇，拍貼＋逛街全包！'
-      }
+    const afternoonList = [
+      { id: 'doggi', title: '📸 Doggi復古拍貼', desc: '一起拍超可愛的復古四格拍貼留念！' },
+      { id: 'zhongzheng', title: '🛍️ 新竹中正台商圈', desc: '逛逛小店、挖寶散步享受悠閒午後' },
+      { id: 'both', title: '✨ 兩個都想要！', desc: '小孩子才做選擇，拍貼跟中正台我全都要！' }
     ];
 
-    const posePool = [
-      { emoji: '🫶', title: '一起比大愛心', desc: '一人一半剛好拼成一顆完整愛心！' },
-      { emoji: '😎', title: '雙人同步裝酷', desc: '戴墨鏡或手插口袋，拍出復古雜誌封面感' },
-      { emoji: '😉', title: '臉貼臉眨眼', desc: '靠近鏡頭一起眨一隻眼，甜度直接滿分' },
-      { emoji: '✌️', title: '一人比讚一人比 YA', desc: '隨性又可愛的經典反差萌姿勢' },
-      { emoji: '🐻', title: '雙手比熊耳朵', desc: '放在頭頂裝可愛，看誰比較萌！' },
-      { emoji: '👉', title: '同時指著對方的臉頰', desc: '拍出「就是這個人！」的俏皮互動感' }
+    const dinnerList = [
+      { id: 'xishi', title: '🍱 喜食廚房' },
+      { id: 'minfu', title: '🍛 皿富器食' },
+      { id: 'hemu', title: '🍶 和慕居食處' },
+      { id: 'oden', title: '🍢 屋外關東煮' },
+      { id: 'chen', title: '🍲 陳阿姨火鍋灶咖' },
+      { id: 'custom', title: '💭 我有想吃的想跟寶寶說' }
     ];
 
-    const dinnerChoices = [
-      { id: 'xishi', icon: '🍱', name: '喜食廚房', tag: '暖心家常好味道' },
-      { id: 'minfu', icon: '🍛', name: '皿富器食', tag: '質感日式定食刨冰' },
-      { id: 'hemu', icon: '🍢', name: '和慕居食處', tag: '溫馨日式料理時光' },
-      { id: 'oden', icon: '🍲', name: '屋外關東煮', tag: '微涼夜晚熱呼呼首選' },
-      { id: 'chen', icon: '🥘', name: '陳阿姨火鍋灶咖', tag: '一起圍爐吃鍋超幸福' },
-      { id: 'custom', icon: '✍️', name: '有其他想吃的！寫下來跟妳說', tag: '專屬美食許願池' }
+    const likeList = [
+      '💖 宇宙超級無敵喜歡！每天都在變多！',
+      '🥰 比微生咖啡的早午餐還要喜歡一萬倍！',
+      '🚀 喜歡到已經滿出來，禮拜六見面要抱緊緊！',
+      '💘 多到數不清，反正最喜歡寶寶了！'
     ];
 
-    let state = {
-      stamped: false,
-      afternoonId: 'both',
-      currentPose: posePool[0],
-      dinnerId: 'minfu',
-      excitement: '99%'
-    };
+    let selectedAfternoon = 'both';
+    let selectedDinner = '';
+    let selectedLike = likeList[0];
+    let expectText = '99% 🤩';
+    let lunchToggled = false;
 
-    // ================= 初始化 =================
-    window.onload = function() {
-      renderAfternoonOptions();
-      renderDinnerOptions();
-    };
+    function init() {
+      renderAfternoon();
+      renderDinner();
+      renderLikes();
+    }
 
-    // 1. 蓋上出席印章
-    function applyCheckInStamp() {
-      state.stamped = true;
+    function stampTicket() {
       document.getElementById('stamp-btn').classList.add('hidden');
-      document.getElementById('stamp-result').classList.remove('hidden');
+      document.getElementById('stamped-mark').classList.remove('hidden');
     }
 
-    // 2. 翻看微生咖啡小備註
-    function toggleBrunchNote() {
-      const note = document.getElementById('brunch-secret-note');
-      const icon = document.getElementById('brunch-chevron');
-      note.classList.toggle('hidden');
-      icon.style.transform = note.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    function toggleLunchNote() {
+      lunchToggled = !lunchToggled;
+      const el = document.getElementById('lunch-secret');
+      el.textContent = lunchToggled
+        ? '🤫 隱藏小紙條：其實這站不能改，因為寶寶超想跟小寶一起吃這家！'
+        : '💡 貼心備註：已經幫我們訂好（鎖定）這間囉，禮拜六準時開吃！（點我可以看小秘密）';
     }
 
-    // 3. 渲染下午三選一卡片
-    function renderAfternoonOptions() {
+    function renderAfternoon() {
       const container = document.getElementById('afternoon-options');
-      container.innerHTML = afternoonChoices.map(item => {
-        const isSelected = state.afternoonId === item.id;
+      container.innerHTML = afternoonList.map(item => {
+        const active = selectedAfternoon === item.id;
         return `
-          <div onclick="selectAfternoon('${item.id}')"
-            class="choice-card cursor-pointer rounded-2xl p-3.5 flex items-center gap-3.5 ${isSelected ? 'selected' : ''}">
-            <div class="w-11 h-11 rounded-xl ${isSelected ? 'bg-terracotta text-cream' : 'bg-cream text-espresso'} flex items-center justify-center text-2xl shrink-0 transition-colors">
-              ${item.icon}
+          <div onclick="selectAfternoon('${item.id}')" class="option-card cursor-pointer p-3.5 rounded-xl flex items-center justify-between ${active ? 'selected' : ''}">
+            <div>
+              <div class="text-sm font-black text-[#2c2520]">${item.title}</div>
+              <div class="text-[11px] text-[#7a6e62] mt-0.5">${item.desc}</div>
             </div>
-            <div class="flex-1">
-              <div class="text-sm sm:text-base font-black text-espresso">${item.title}</div>
-              <div class="text-xs text-stone-500 mt-0.5">${item.desc}</div>
-            </div>
-            <div class="w-6 h-6 rounded-full border-2 ${isSelected ? 'border-terracotta bg-terracotta text-cream' : 'border-sand'} flex items-center justify-center text-xs font-black shrink-0">
-              ${isSelected ? '✓' : ''}
+            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? 'border-[#c84b31] bg-[#c84b31] text-white' : 'border-[#d9ceb8]'}">
+              ${active ? '✓' : ''}
             </div>
           </div>
         `;
@@ -663,55 +363,25 @@
     }
 
     function selectAfternoon(id) {
-      state.afternoonId = id;
-      renderAfternoonOptions();
+      selectedAfternoon = id;
+      renderAfternoon();
     }
 
-    // 拍貼 Pose 隨機抽卡機
-    function drawRandomPose() {
-      let nextPose = posePool[Math.floor(Math.random() * posePool.length)];
-      if (nextPose.title === state.currentPose.title) {
-        nextPose = posePool[(posePool.indexOf(nextPose) + 1) % posePool.length];
-      }
-      state.currentPose = nextPose;
-
-      const box = document.getElementById('pose-display');
-      box.classList.remove('animate-pop');
-      void box.offsetWidth; // 觸發重繪以重播動畫
-      box.classList.add('animate-pop');
-
-      document.getElementById('pose-emoji').textContent = nextPose.emoji;
-      document.getElementById('pose-title').textContent = nextPose.title;
-      document.getElementById('pose-desc').textContent = nextPose.desc;
-    }
-
-    // 4. 渲染晚餐選單
-    function renderDinnerOptions() {
+    function renderDinner() {
       const container = document.getElementById('dinner-options');
-      container.innerHTML = dinnerChoices.map(item => {
-        const isSelected = state.dinnerId === item.id;
+      container.innerHTML = dinnerList.map(item => {
+        const active = selectedDinner === item.id;
         return `
-          <div onclick="selectDinner('${item.id}')"
-            class="choice-card cursor-pointer rounded-2xl p-3 flex items-center gap-3 ${isSelected ? 'selected' : ''}">
-            <div class="w-10 h-10 rounded-xl ${isSelected ? 'bg-forest text-cream' : 'bg-cream text-espresso'} flex items-center justify-center text-xl shrink-0 transition-colors">
-              ${item.icon}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="text-sm font-black text-espresso truncate">${item.name}</div>
-              <div class="text-[11px] text-stone-500">${item.tag}</div>
-            </div>
-            <div class="w-6 h-6 rounded-full border-2 ${isSelected ? 'border-terracotta bg-terracotta text-cream' : 'border-sand'} flex items-center justify-center text-xs font-black shrink-0">
-              ${isSelected ? '✓' : ''}
-            </div>
+          <div onclick="selectDinner('${item.id}')" class="option-card cursor-pointer p-3 rounded-xl text-xs font-bold text-center flex items-center justify-center min-h-[48px] ${active ? 'selected text-[#c84b31]' : 'text-[#3d352e]'}">
+            ${item.title}
           </div>
         `;
       }).join('');
     }
 
     function selectDinner(id) {
-      state.dinnerId = id;
-      renderDinnerOptions();
-
+      selectedDinner = id;
+      renderDinner();
       const customBox = document.getElementById('custom-dinner-box');
       if (id === 'custom') {
         customBox.classList.remove('hidden');
@@ -721,122 +391,112 @@
       }
     }
 
-    // 5. 期待指數底片滑桿
-    function updateExciteSlider(val) {
-      const num = parseInt(val, 10);
-      state.excitement = num + '%';
-      document.getElementById('excite-value').textContent = state.excitement;
-
-      const emoji = document.getElementById('excite-emoji');
-      const feedback = document.getElementById('excite-feedback');
-
-      if (num < 80) {
-        emoji.textContent = '🥺';
-        feedback.textContent = '底片顯影不足！是不是手滑往左拉了？';
-      } else if (num < 95) {
-        emoji.textContent = '😊';
-        feedback.textContent = '快門準備好！已經開始期待禮拜六了～';
-      } else {
-        emoji.textContent = '🥰';
-        feedback.textContent = '底片已裝填完畢！超期待禮拜六見面 ✨';
-      }
+    function renderLikes() {
+      const container = document.getElementById('like-options');
+      container.innerHTML = likeList.map((text, idx) => {
+        const active = selectedLike === text;
+        return `
+          <div onclick="selectLike(${idx})" class="like-chip cursor-pointer px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-between ${active ? 'selected' : 'text-[#3d352e]'}">
+            <span>${text}</span>
+            <span>${active ? '♥' : '○'}</span>
+          </div>
+        `;
+      }).join('');
     }
 
-    function checkLowExcite(val) {
-      const num = parseInt(val, 10);
-      if (num < 80) {
+    function selectLike(idx) {
+      selectedLike = likeList[idx];
+      renderLikes();
+    }
+
+    function handleExpectSlider(val) {
+      const slider = document.getElementById('expect-slider');
+      const display = document.getElementById('expect-display');
+      const caption = document.getElementById('expect-caption');
+
+      if (val < 60) {
         setTimeout(() => {
-          document.getElementById('excite-slider').value = 99;
-          state.excitement = '99%';
-          document.getElementById('excite-value').textContent = '99%';
-          document.getElementById('excite-emoji').textContent = '😤';
-          document.getElementById('excite-feedback').textContent = '相機自動測光校正：期待度禁止低於 80%，已彈回 99% 🎞️';
-        }, 280);
+          slider.value = 99;
+          expectText = '99% 🤩';
+          display.textContent = '99% 🤩';
+          caption.textContent = '偵測到小寶手滑！已自動幫你調回 99% 超期待狀態！';
+        }, 200);
+        return;
       }
+      expectText = `${val}% 🤩`;
+      display.textContent = expectText;
+      caption.textContent = val >= 90
+        ? '已經等不及禮拜六趕快到了！'
+        : '好期待禮拜六跟寶寶一起出去玩～';
     }
 
-    function triggerOverexposed() {
-      state.excitement = '1000% (底片曝光過度 ☀️)';
-      document.getElementById('excite-slider').value = 100;
-      document.getElementById('excite-value').textContent = '1000%';
-      document.getElementById('excite-emoji').textContent = '🤩';
-      document.getElementById('excite-feedback').textContent = '底片曝光過度的 1000% 超級期待！！恨不得立刻禮拜六 💖';
+    function setMaxExpect() {
+      expectText = '1000% 🚀';
+      document.getElementById('expect-display').textContent = '1000% 🚀';
+      document.getElementById('expect-caption').textContent = '期待值完全破表！11/28 一定要玩得超級開心！';
     }
 
-    // 6. 印出熱感應紙收據
-    function printThermalReceipt() {
-      if (!state.stamped) {
-        applyCheckInStamp();
+    function printReceipt() {
+      if (!selectedDinner) {
+        alert('小寶還沒選晚餐要吃哪一家喔！選一個或點最後一格許願吧 🍲');
+        return;
       }
 
-      const host = document.getElementById('host-name').value.trim() || '最可愛的我';
-      const guest = document.getElementById('guest-name').value.trim() || '期待見面的尼';
+      const invitee = document.getElementById('invitee-input').value.trim() || '小寶';
+      const inviter = document.getElementById('inviter-input').value.trim() || '寶寶';
+      const afternoonObj = afternoonList.find(a => a.id === selectedAfternoon);
 
-      const afternoonObj = afternoonChoices.find(a => a.id === state.afternoonId);
-      const afternoonText = `${afternoonObj.icon} ${afternoonObj.title}`;
-
-      let dinnerText = '';
-      if (state.dinnerId === 'custom') {
+      let dinnerResult = '';
+      if (selectedDinner === 'custom') {
         const customVal = document.getElementById('custom-dinner-input').value.trim();
-        dinnerText = customVal ? `✍️ 許願：${customVal}` : '✍️ 有其他想吃的（見面討論）';
+        dinnerResult = customVal ? `許願想吃：${customVal}` : '想跟寶寶討論吃什麼 ✨';
       } else {
-        const dinnerObj = dinnerChoices.find(d => d.id === state.dinnerId);
-        dinnerText = `${dinnerObj.icon} ${dinnerObj.name}`;
+        dinnerResult = dinnerList.find(d => d.id === selectedDinner).title;
       }
 
-      const poseText = `${state.currentPose.emoji} ${state.currentPose.title}`;
-      const memoText = document.getElementById('sticky-note-input').value.trim() || '禮拜六新竹見！一起拍好多可愛拍貼 📸✨';
+      const noteVal = document.getElementById('note-input').value.trim() || '禮拜六見！最喜歡寶寶了 💕';
 
-      document.getElementById('rec-names').textContent = `${host} × ${guest}`;
-      document.getElementById('rec-afternoon').textContent = afternoonText;
-      document.getElementById('rec-pose').textContent = poseText;
-      document.getElementById('rec-dinner').textContent = dinnerText;
-      document.getElementById('rec-excite').textContent = state.excitement;
-      document.getElementById('rec-note').textContent = memoText;
+      document.getElementById('r-invitee').textContent = invitee;
+      document.getElementById('r-inviter').textContent = inviter;
+      document.getElementById('r-afternoon').textContent = afternoonObj.title;
+      document.getElementById('r-dinner').textContent = dinnerResult;
+      document.getElementById('r-expect').textContent = expectText;
+      document.getElementById('r-like').textContent = selectedLike;
+      document.getElementById('r-note').textContent = noteVal;
 
-      const wrapper = document.getElementById('receipt-wrapper');
-      wrapper.classList.remove('hidden');
-      wrapper.classList.remove('animate-print');
-      void wrapper.offsetWidth;
-      wrapper.classList.add('animate-print');
-
-      setTimeout(() => {
-        wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
+      const receiptSec = document.getElementById('receipt-section');
+      receiptSec.classList.remove('hidden');
+      receiptSec.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 一鍵複製收據文字
-    function copyReceiptToClipboard() {
-      const names = document.getElementById('rec-names').textContent;
-      const afternoon = document.getElementById('rec-afternoon').textContent;
-      const pose = document.getElementById('rec-pose').textContent;
-      const dinner = document.getElementById('rec-dinner').textContent;
-      const excite = document.getElementById('rec-excite').textContent;
-      const note = document.getElementById('rec-note').textContent;
+    function copyReceipt() {
+      const invitee = document.getElementById('r-invitee').textContent;
+      const inviter = document.getElementById('r-inviter').textContent;
+      const afternoon = document.getElementById('r-afternoon').textContent;
+      const dinner = document.getElementById('r-dinner').textContent;
+      const expect = document.getElementById('r-expect').textContent;
+      const like = document.getElementById('r-like').textContent;
+      const note = document.getElementById('r-note').textContent;
 
-      const receiptText = `🧾【11/28 新竹約會拍貼手帳收據】
-━━━━━━━━━━━━━━
-👫 出席夥伴：${names}
-🥞 午餐固定：微生咖啡（已鎖定 🔒）
+      const text = `🧾【11/28 新竹約會明細收據】
+👫 出席夥伴：${invitee} ＆ ${inviter}
+☕ 午餐固定：微生咖啡
 📸 下午行程：${afternoon}
-🎲 抽中拍貼 Pose：${pose}
-🍽️ 晚餐選擇：${dinner}
-🎞️ 期待指數：${excite}
-💛 便利貼留言：${note}
-━━━━━━━━━━━━━━
-✨ APPROVED · 11/28 新竹不見不散！`;
+🍲 晚餐決定：${dinner}
+🔥 期待程度：${expect}
+🥺 有多喜歡我：${like}
+💌 悄悄話：${note}`;
 
-      const tempArea = document.createElement('textarea');
-      tempArea.value = receiptText;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempArea);
-
-      const banner = document.getElementById('copy-success-banner');
-      banner.classList.remove('hidden');
-      setTimeout(() => banner.classList.add('hidden'), 4000);
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-receipt-btn');
+        btn.textContent = '✅ 已複製收據明細！快傳給寶寶吧 💖';
+        setTimeout(() => {
+          btn.textContent = '📋 一鍵複製收據明細（貼給寶寶看！）';
+        }, 3000);
+      });
     }
+
+    init();
   </script>
 </body>
 </html>
